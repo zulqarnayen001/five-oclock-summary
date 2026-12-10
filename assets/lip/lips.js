@@ -1,0 +1,1 @@
+window.LIP_CLIPS = ["dana_ask", "dana_asks", "dana_catch", "dana_signed", "dana_unsigned", "imani_incident", "imani_slip", "lena_ask", "marcus_ask", "marcus_push", "marcus_tip", "priya_ask", "theo_ask"];

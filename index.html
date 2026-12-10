@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The five o'clock summary</title>
+<meta name="description" content="A practice lesson on using a workplace AI assistant well: what to leave out, how to ask, what to check and who signs off.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- the lesson bar: title, the six-step rail and one menu -->
+<header id="bar" hidden>
+  <p class="brand">The five o'clock summary</p>
+  <ol id="rail" aria-label="Lesson progress">
+    <li><i>1</i><span>Meet the assistant</span></li>
+    <li><i>2</i><span>Before you paste</span></li>
+    <li><i>3</i><span>When you ask</span></li>
+    <li><i>4</i><span>Before you trust it</span></li>
+    <li><i>5</i><span>Before you send it</span></li>
+    <li><i>6</i><span>When to ask first</span></li>
+  </ol>
+  <div class="menu-wrap">
+    <button type="button" id="menuBtn" class="bar-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div id="menu" hidden>
+      <button type="button" data-m="chap">Chapters</button>
+      <button type="button" data-m="rules">House rules</button>
+      <button type="button" data-m="snd" id="sndItem" aria-pressed="true">Sound: on</button>
+      <button type="button" data-m="cc" id="ccItem" aria-pressed="true">Captions: on</button>
+      <button type="button" data-m="again">Start again</button>
+    </div>
+  </div>
+</header>
+
+<main id="stage">
+  <!-- 1. STORY: full-window film with captions -->
+  <section id="story" class="layer" hidden aria-label="Story">
+    <div class="screen">
+      <video id="vA" muted playsinline preload="auto" aria-hidden="true"></video>
+      <video id="vB" muted playsinline preload="auto" aria-hidden="true"></video>
+      <div id="portrait" hidden><img alt=""><p></p></div>
+    </div>
+    <p id="alt" class="vh" aria-live="polite"></p>
+    <p id="slate" hidden></p>
+    <div id="cap">
+      <div id="capBox" aria-live="polite"><p id="capWho" hidden></p><p id="capTxt"></p></div>
+      <p id="verdict" hidden></p>
+      <div id="storyActs"></div>
+    </div>
+  </section>
+
+  <!-- 2. WORK: the assistant app and the guide panel -->
+  <section id="work" class="layer" hidden>
+    <div id="sim" aria-label="The company's AI assistant (simulation)">
+      <header class="sim-top">
+        <span class="logo" aria-hidden="true">W</span>
+        <span class="sim-name">Assistant</span>
+        <span class="sim-org">Wrenfield Medical Supply</span>
+        <span id="banner" class="banner"><i aria-hidden="true">●</i> Internal use · business information only</span>
+        <span class="sim-gap"></span>
+        <span id="clockBox"><span id="clock">4:10 PM</span><span id="due">Due 5:00</span></span>
+      </header>
+      <nav class="sim-side" aria-label="Conversations">
+        <span class="new-chat">＋ New chat</span>
+        <p class="side-h">Today</p>
+        <ul id="convs"><li class="on" id="convNow">Getting started</li></ul>
+      </nav>
+      <section class="sim-main">
+        <div id="thread" role="log" aria-live="polite" aria-label="Conversation with the assistant"></div>
+        <div id="composer">
+          <div id="extras"></div>
+          <div class="cmp-box">
+            <button type="button" id="attachBtn" class="cmp-ic" aria-label="Attach a file" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6.5 8.4 14.6a2.1 2.1 0 0 0 3 3l8.3-8.3a4.2 4.2 0 0 0-6-6L5.4 11.6a6.3 6.3 0 0 0 8.9 8.9l6.2-6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            <div id="cmpText"><span class="ph">Message the assistant</span></div>
+            <button type="button" id="sendBtn" class="cmp-ic send" aria-label="Send" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <p class="cmp-foot">The assistant can make mistakes. Check important information.</p>
+        </div>
+        <div id="tabs" hidden role="group" aria-label="Show"><button type="button" data-t="chat" aria-pressed="true">Summary</button><button type="button" data-t="src" aria-pressed="false">Export</button></div>
+        <div id="panel" hidden>
+          <div class="pan-head"><p id="panTitle"></p><p id="panSub"></p></div>
+          <div id="panBody"></div>
+          <div id="panFoot"></div>
+        </div>
+      </section>
+      <div id="sheet" hidden></div>
+    </div>
+
+    <aside id="guide" aria-label="Your guide">
+      <p id="gEye"></p>
+      <h2 id="gTask" tabindex="-1"></h2>
+      <div id="gSay" aria-live="polite"><p id="gWho" hidden></p><p id="gLine"></p></div>
+      <div id="gNote" hidden></div>
+      <div id="gActs"></div>
+      <button type="button" id="hintBtn" hidden>Need a hint?</button>
+    </aside>
+  </section>
+
+  <!-- 3. CARDS over everything: chapter cards and the lesson map -->
+  <section id="card" class="layer" hidden></section>
+
+  <!-- title and end screens -->
+  <section id="title" class="layer">
+    <video id="tVid" muted playsinline preload="auto" aria-hidden="true" src="assets/video/v_after.mp4" poster="assets/video/v_after_start.webp"></video>
+    <div class="title-card">
+      <p class="eyebrow">A practice lesson</p>
+      <h1>The five o'clock summary</h1>
+      <p class="lede">Wrenfield has just switched on an AI assistant for everyone. Use it on a real job with a real deadline, and see where each decision leads.</p>
+      <p class="meta">About 15 minutes · Sound recommended · Captions on</p>
+      <div class="title-acts">
+        <button type="button" class="btn btn-go" id="startSnd">Start with sound</button>
+        <button type="button" class="btn btn-line" id="startQuiet">Start without sound</button>
+        <button type="button" class="btn btn-line" id="titleChap">Chapters</button>
+      </div>
+      <p class="fine">Wrenfield Medical Supply, its people and its records are made up. This is a sample lesson, not privacy, legal or regulatory advice.</p>
+    </div>
+  </section>
+
+  <section id="end" class="layer" hidden>
+    <img id="endBg" src="assets/video/v_after_end.webp" alt="">
+    <div id="endIn"></div>
+  </section>
+</main>
+
+<div id="toast" hidden role="status"></div>
+<div id="spot" hidden aria-hidden="true"></div>
+
+<div class="modal" id="rules" hidden role="dialog" aria-modal="true" aria-labelledby="rulesH">
+  <div class="modal-box">
+    <h2 id="rulesH">Wrenfield's AI assistant: house rules</h2>
+    <ol>
+      <li>Use the assistant for internal business information, such as products, lots and processes.</li>
+      <li>Don't put in anything that identifies a person: patients, customers, colleagues, or anyone who reported a complaint.</li>
+      <li>Check what it tells you against the source before you use it.</li>
+      <li>Quality records need the Quality Manager's sign-off. Say where the assistant helped.</li>
+      <li>Ask first before you use it for decisions about people, such as performance reviews, or for regulatory questions. The privacy office and Regulatory Affairs can help.</li>
+    </ol>
+    <button type="button" class="btn btn-ink" data-close>Close</button>
+  </div>
+</div>
+
+<div class="modal" id="chap" hidden role="dialog" aria-modal="true" aria-labelledby="chapH">
+  <div class="modal-box">
+    <h2 id="chapH">Chapters</h2>
+    <p class="sub">Jump to any part. Each chapter starts as if the earlier ones went well.</p>
+    <ol id="chapList"></ol>
+    <button type="button" class="btn btn-ink" data-close>Close</button>
+  </div>
+</div>
+
+<script src="lines.js"></script>
+<script src="assets/vo/clips.js"></script>
+<script src="assets/lip/lips.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
