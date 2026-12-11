@@ -984,7 +984,7 @@
       "</div><div>" +
       "<h3>Design choices</h3><ul><li>The four checks are shown as a map before the work, as the progress rail during it, and as the job aid after it.</li><li>The clock only moves when the learner acts, so the deadline adds pressure without rushing anyone's reading.</li><li>Mistakes play out. A wrong choice leads to its consequence, and then the story carries on.</li><li>The request builder shows cause and effect: each piece added changes the draft in front of the learner.</li><li>The check puts the source beside the draft, the way the job should be done.</li><li>Friday changes the people and the situations, and removes the hints, to see whether the rules transfer.</li><li>A one-page job aid and a manager note carry the practice back to the desk.</li></ul>" +
       "<h3>Adapting it</h3><p>Every spoken line lives in one script file, so the case, the house rules and the Friday questions can be rewritten for finance, HR or sales without touching the engine.</p>" +
-      "<h3>Credits</h3><p>Wrenfield Medical Supply, its people, products and records are fictional.</p>" +
+      "<h3>Credits</h3><p>Instructional design, script and direction: Zulqar Nayen. Wrenfield Medical Supply, its people, products and records are fictional.</p>" +
       "</div></div>" +
       '<div class="end-acts"><button type="button" class="btn btn-go" data-results>Results <span aria-hidden="true">▸</span></button><button type="button" class="btn btn-line" data-aid>Job aid</button>' + again + "</div>");
   }
