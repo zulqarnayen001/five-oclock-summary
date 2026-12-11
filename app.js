@@ -766,7 +766,7 @@
   function check() {
     return new Promise((res) => {
       workMode(); setStep(3);
-      guide("Chapter 4 of 6 · Check 3", "Click the line in the summary that doesn't match the export.");
+      guide("Chapter 4 of 6 · Check 3", (matchMedia("(pointer: coarse)").matches ? "Tap" : "Click") + " the line in the summary that doesn't match the export.");
       tick(5, "Checked the summary against the export");
       panelOpen({ title: "Source: " + FILE, sub: "All 12 rows · personal details removed", body: fullTable(), split: true });
       setTab("chat");

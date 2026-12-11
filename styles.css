@@ -459,3 +459,20 @@ table.data td { padding: 8px 10px; border-bottom: 1px solid #e6eae9; vertical-al
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .screen video { transition: none; }
 }
+
+/* phone fixes (Dec 11, found by the full phone play-through) */
+#card { place-items: safe center; }
+@media (max-width: 820px) {
+  /* chapter 3 on a phone: the request pieces scroll inside their own box, so the message box and Send stay in view */
+  #composer { max-height: 36dvh; overflow-y: auto; overscroll-behavior: contain; position: relative; z-index: 1; box-shadow: 0 -6px 12px rgba(255, 255, 255, .9); }
+  #thread { padding-top: 12px; }
+  #composer .cmp-box { position: sticky; bottom: 0; }
+  #cmpText { max-height: 15dvh; overflow-y: auto; }
+  #extras .chip { padding: 7px 12px; }
+  #composer:has(#extras:not(:empty)) .cmp-foot { display: none; }
+  #composer { background: #fff; }
+}
+@media (max-width: 560px) {
+  .map { grid-template-columns: minmax(0, 1fr); }
+  .map-card { padding: 20px 18px; }
+}
